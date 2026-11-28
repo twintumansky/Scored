@@ -1,64 +1,47 @@
 let activeFilter = null; // (Live, Upcoming, Finished)
 let activeSport = "cricket"; // Selected sport
 
-function filterFixtures(fixtures, sport) {
-  const currentSport = sport;
-  const config = sportConfig[currentSport];
-  return fixtures.filter((fixture) => {
-    const leagueType = config.leagueType(fixture);
-    const allowedLeague = config.allowedLeagues.includes(leagueType);
-    const timeFormat = config.time(fixture);
-    const timestamp = Math.floor(new Date(timeFormat).getTime() / 1000);
-    const isLive = config.isLive(fixture);
-    const isRecent = config.isRecent(fixture, timestamp);
-    const isUpcoming = config.isUpcoming(fixture, timestamp);
+// For handling empty state for sports
+function getEmptyStateHTML(sport, reason = "no_fixtures") {
+  const illustrations = {
+    football: "./assets/images/football_empty_state.svg",
+    cricket: "./assets/images/cricket_empty_state.svg",
+    tennis: "./assets/images/tennis_empty_state.svg",
+    basketball: "./assets/images/basketball_empty_state.svg",
+    badminton: "./assets/images/badminton_empty_state.svg",
+    motorsport: "./assets/images/motorsport_empty_state.svg",
+    mma: "./assets/images/mma_empty_state.svg",
+    default: "./assets/images/empty_state_generic.svg",
+  };
 
-    return allowedLeague && (isLive || isRecent || isUpcoming);
-  });
-}
+  const messages = {
+    football: "No football matches available right now.",
+    cricket: "No cricket matches available right now.",
+    tennis: "Warming up on the sidelines… stay tuned!",
+    basketball: "Warming up on the sidelines… stay tuned!",
+    badminton: "Warming up on the sidelines… stay tuned!",
+    motorsport: "No races are available right now.",
+    mma: "Warming up on the sidelines… stay tuned!",
+    default: "Nothing to show here yet.",
+  };
 
-function sortFixtures(fixtures, sport) {
-  const currentSport = sport;
-  const config = sportConfig[currentSport];
+  if (
+    reason === "no_fixtures" &&
+    (sport === "football" || sport === "cricket" || sport === "motorsport")
+  ) {
+    messages[sport] =
+      `No ${sport} matches are available at the moment. Please check back later.`;
+  }
 
-  return fixtures
-    .map((fixture) => ({
-      ...fixture,
-      priority: calculateFixturePriority(fixture, sport),
-    }))
-    .sort((a, b) => {
-      if (a.priority !== b.priority) {
-        return b.priority - a.priority;
-      }
-      const aTime = Math.floor(new Date(config.time(a)).getTime() / 1000);
-      const bTime = Math.floor(new Date(config.time(b)).getTime() / 1000);
-      if (config.isRecent(a)) {
-        return bTime - aTime; // Newer first for recent
-      }
-      return aTime - bTime; // Sooner first for upcoming
-    });
-}
+  const illustrationSrc = illustrations[sport] || illustrations.default;
+  const messageText = messages[sport] || messages.default;
 
-function filterFixturesByStatus(fixtures, filterStatus, sport) {
-  const currentSport = sport;
-  const config = sportConfig[currentSport];
-  if (!filterStatus) return fixtures;
-
-  return fixtures.filter((fixture) => {
-    const timeFormat = config.time(fixture);
-    const timestamp = Math.floor(new Date(timeFormat).getTime() / 1000);
-
-    switch (filterStatus) {
-      case "LIVE":
-        return config.isLive(fixture);
-      case "FINISHED":
-        return config.isRecent(fixture, timestamp);
-      case "UPCOMING":
-        return config.isUpcoming(fixture, timestamp);
-      default:
-        return true;
-    }
-  });
+  return `
+    <div class="empty-state">
+        <img src="${illustrationSrc}" alt="${sport} illustration" class="empty-state-img" />
+        <p class="empty-state-message">${messageText}</p>
+    </div>
+`;
 }
 
 // UI at initial fetch
