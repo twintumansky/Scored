@@ -1,11 +1,10 @@
-// Basketball specific configurations
 function applyScoreStyling(elHome, homeVal, elAway, awayVal) {
-  // Resetting the pre-existing
+  // Removing the pre-existing styles
   [elHome, elAway].forEach((el) => {
     if (el) el.classList.remove("score-winning", "score-losing", "score-tie");
   });
 
-  // For non-existing values
+  // For invalid score data
   if (homeVal == null || awayVal == null) return;
 
   const h = Number(homeVal);
