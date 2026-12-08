@@ -1,3 +1,14 @@
+function isTeamSport(sport) {
+  return [
+    "football",
+    "cricket",
+    "tennis",
+    "basketball",
+    "badminton",
+    "mma",
+  ].includes(sport);
+}
+
 function filterFixtures(fixtures, sport) {
   const currentSport = sport;
   const config = sportConfig[currentSport];
