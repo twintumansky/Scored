@@ -1,4 +1,4 @@
-function filterFixturesByStatus(fixtures, filterStatus, sport) {
+function fixturesByStatus(fixtures, filterStatus, sport) {
   const currentSport = sport;
   const config = sportConfig[currentSport];
   if (!filterStatus) return fixtures;
