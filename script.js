@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     ].includes(sport);
   }
 
-  function calculateFixturePriority(fixture, sport) {
+  function fixturePriorityScore(fixture, sport) {
     let score = 0;
     const currentSport = sport;
     const config = sportConfig[currentSport];
@@ -134,7 +134,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     return fixtures
       .map((fixture) => ({
         ...fixture,
-        priority: calculateFixturePriority(fixture, sport),
+        priority: fixturePriorityScore(fixture, sport),
       }))
       .sort((a, b) => {
         if (a.priority !== b.priority) {
@@ -149,7 +149,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       });
   }
 
-  function filterFixturesByStatus(fixtures, filterStatus, sport) {
+  function fixturesByStatus(fixtures, filterStatus, sport) {
     const currentSport = sport;
     const config = sportConfig[currentSport];
     if (!filterStatus) return fixtures;
@@ -172,7 +172,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   // For handling empty state for sports
-  function getEmptyStateHTML(sport, reason = "no_fixtures") {
+  function getEmptyState(sport, reason = "no_fixtures") {
     const illustrations = {
       football: "./assets/images/football_empty_state.svg",
       cricket: "./assets/images/cricket_empty_state.svg",
@@ -224,7 +224,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const currentConfig = sportConfig[sportToDisplay];
 
       if (!fixtures || fixtures.length === 0) {
-        container.innerHTML = getEmptyStateHTML(
+        container.innerHTML = getEmptyState(
           sportToDisplay,
           currentConfig ? "no_fixtures" : "not_configured",
         );
@@ -964,7 +964,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     await contentTransition(container, () => {
       if (!config) {
-        container.innerHTML = getEmptyStateHTML(activeSport, "not_configured");
+        container.innerHTML = getEmptyState(activeSport, "not_configured");
         footer.style.display = "none";
       } else {
         container.style.minHeight = "70vh";
@@ -1015,7 +1015,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             "football",
           );
           window.sortedFixtures = sortedFixtureData;
-          return filterFixturesByStatus(sortedFixtureData, activeFilter);
+          return fixturesByStatus(sortedFixtureData, activeFilter);
         },
         cricket: () => {
           const matches = Array.isArray(data.matches) ? data.matches : [];
@@ -1024,17 +1024,17 @@ document.addEventListener("DOMContentLoaded", async () => {
             "cricket",
           );
           window.sortedFixtures = sortedFixtureData;
-          return filterFixturesByStatus(sortedFixtureData, activeFilter);
+          return fixturesByStatus(sortedFixtureData, activeFilter);
         },
         tennis: () => {
           const matches = Array.isArray(data.events) ? data.events : [];
           window.sortedFixtures = matches;
-          return filterFixturesByStatus(matches, activeFilter);
+          return fixturesByStatus(matches, activeFilter);
         },
         basketball: () => {
           const matches = Array.isArray(data.events) ? data.events : [];
           window.sortedFixtures = matches;
-          return filterFixturesByStatus(matches, activeFilter);
+          return fixturesByStatus(matches, activeFilter);
         },
         motorsport: () => {
           const motorsportData =
@@ -1124,7 +1124,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       // Refiltering/Ddisplay fixtures using the currently stored sortedFixtures and activeSport
       if (window.sortedFixtures) {
         // initial fetch for managing storage
-        const filteredByStatus = filterFixturesByStatus(
+        const filteredByStatus = fixturesByStatus(
           window.sortedFixtures,
           activeFilter,
           activeSport,
