@@ -1,4 +1,4 @@
-function calculateFixturePriority(fixture, sport) {
+function fixturePriorityScore(fixture, sport) {
   let score = 0;
   const currentSport = sport;
   const config = sportConfig[currentSport];
