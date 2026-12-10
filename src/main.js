@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       });
     }
 
-    setStaticUIForSport(activeSport);
+    setStaticUI(activeSport);
   }
 
   // --- Initial fetch of selected sport ---

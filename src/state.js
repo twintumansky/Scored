@@ -44,8 +44,8 @@ function getEmptyStateHTML(sport, reason = "no_fixtures") {
 `;
 }
 
-// UI at initial fetch
-function setStaticUIForSport(sport) {
+// UI at initial fetch instance
+function setStaticUI(sport) {
   // Hiding all main sport sections first
   document.querySelectorAll(".main-section").forEach((section) => {
     section.classList.remove("active");
@@ -79,7 +79,7 @@ function setStaticUIForSport(sport) {
   statusButtonsContainer.style.display = showStatusButtons ? "grid" : "none";
 }
 
-// (Live/Finished/Upcoming) Filtering logic
+// fixtures by status(Live/Finished/Upcoming)
 statusButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const status = button.textContent.trim().toUpperCase();
