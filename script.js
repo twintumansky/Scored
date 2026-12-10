@@ -171,7 +171,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 
-  // For handling empty state for sports
+  // For handling empty state for non-configured sports
   function getEmptyState(sport, reason = "no_fixtures") {
     const illustrations = {
       football: "./assets/images/football_empty_state.svg",
@@ -254,8 +254,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   // UI at initial fetch
-  function setStaticUIForSport(sport) {
-    // Hiding all main sport sections first
+  function setStaticUI(sport) {
+    // Hiding any sport section
     document.querySelectorAll(".main-section").forEach((section) => {
       section.classList.remove("active");
       section.classList.add("hidden");
@@ -271,7 +271,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       sectionToShow.classList.remove("hidden");
     }
 
-    // Toggling sport-specific header images
+    // Dynamic sport-specific header asset
     document.querySelectorAll(".sport-header-container").forEach((headerEl) => {
       const headerSport = headerEl.id.replace("-header-container", "");
       headerEl.style.display =
@@ -1060,7 +1060,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       });
     }
 
-    setStaticUIForSport(activeSport);
+    setStaticUI(activeSport);
   }
 
   // --- Initial fetch of selected sport ---
@@ -1070,7 +1070,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   sportNavButtons.forEach((sportCatButton) => {
     sportCatButton.addEventListener("click", () => {
       const selectedSport = sportCatButton.id.replace("-card", "");
-      setStaticUIForSport(selectedSport);
+      setStaticUI(selectedSport);
       fetchFixtures(selectedSport);
     });
   });
