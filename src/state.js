@@ -1,5 +1,5 @@
 let activeFilter = null; // (Live, Upcoming, Finished)
-let activeSport = "cricket"; // Selected sport
+let activeSport = "cricket"; // currently selected sport
 
 // For handling empty state for sports
 function getEmptyStateHTML(sport, reason = "no_fixtures") {
@@ -44,7 +44,7 @@ function getEmptyStateHTML(sport, reason = "no_fixtures") {
 `;
 }
 
-// UI at initial fetch instance
+// UI instance at initial fetch state
 function setStaticUI(sport) {
   // Hiding all main sport sections first
   document.querySelectorAll(".main-section").forEach((section) => {
