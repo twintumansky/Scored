@@ -96,7 +96,7 @@ statusButtons.forEach((button) => {
     // Refilter and display matches using the currently stored sortedFixtures and activeSport
     if (window.sortedFixtures) {
       // initial fetch for assigning to storage
-      const filteredByStatus = filterFixturesByStatus(
+      const filteredByStatus = fixturesByStatus(
         window.sortedFixtures,
         activeFilter,
         activeSport,
