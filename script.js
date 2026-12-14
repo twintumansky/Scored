@@ -15,44 +15,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   let activeFilter = null; // (Live, Upcoming, Finished)
   let activeSport = "cricket"; // currently selected sport
 
-  // Motorsport specific configurations
-  const motorsportContainerButtons = document.querySelectorAll(
-    ".motorsport-header-button",
-  );
-  const motorsportContainerStandingsButtons = document.querySelectorAll(
-    ".motorsport-standings-container-info-buttons",
-  );
-  let motorsportActiveSection = "races";
-  let motorsportStandingsActiveSection = "drivers";
-  const motorsportCardContainer = document.querySelector(
-    "#motorsport-card-container",
-  );
-
-  // Basketball specific UI styling for score grids
-  function applyScoreStyling(elHome, homeVal, elAway, awayVal) {
-    // Resetting the pre-existing
-    [elHome, elAway].forEach((el) => {
-      if (el) el.classList.remove("score-winning", "score-losing", "score-tie");
-    });
-
-    // For non-existing values
-    if (homeVal == null || awayVal == null) return;
-
-    const h = Number(homeVal);
-    const a = Number(awayVal);
-
-    if (h > a) {
-      if (elHome) elHome.classList.add("score-winning");
-      if (elAway) elAway.classList.add("score-losing");
-    } else if (a > h) {
-      if (elAway) elAway.classList.add("score-winning");
-      if (elHome) elHome.classList.add("score-losing");
-    } else {
-      if (elHome) elHome.classList.add("score-tie");
-      if (elAway) elAway.classList.add("score-tie");
-    }
-  }
-
   function isTeamSport(sport) {
     return [
       "football",
@@ -169,6 +131,44 @@ document.addEventListener("DOMContentLoaded", async () => {
           return true;
       }
     });
+  }
+
+  // Motorsport specific configurations
+  const motorsportContainerButtons = document.querySelectorAll(
+    ".motorsport-header-button",
+  );
+  const motorsportContainerStandingsButtons = document.querySelectorAll(
+    ".motorsport-standings-container-info-buttons",
+  );
+  let motorsportActiveSection = "races";
+  let motorsportStandingsActiveSection = "drivers";
+  const motorsportCardContainer = document.querySelector(
+    "#motorsport-card-container",
+  );
+
+  // Basketball specific UI styling for score grids
+  function applyScoreStyling(elHome, homeVal, elAway, awayVal) {
+    // Resetting the pre-existing
+    [elHome, elAway].forEach((el) => {
+      if (el) el.classList.remove("score-winning", "score-losing", "score-tie");
+    });
+
+    // For non-existing values
+    if (homeVal == null || awayVal == null) return;
+
+    const h = Number(homeVal);
+    const a = Number(awayVal);
+
+    if (h > a) {
+      if (elHome) elHome.classList.add("score-winning");
+      if (elAway) elAway.classList.add("score-losing");
+    } else if (a > h) {
+      if (elAway) elAway.classList.add("score-winning");
+      if (elHome) elHome.classList.add("score-losing");
+    } else {
+      if (elHome) elHome.classList.add("score-tie");
+      if (elAway) elAway.classList.add("score-tie");
+    }
   }
 
   // For handling empty state for non-configured sports
