@@ -1,8 +1,8 @@
 let activeFilter = null; // (Live, Upcoming, Finished)
 let activeSport = "cricket"; // currently selected sport
 
-// For handling empty state for sports
-function getEmptyStateHTML(sport, reason = "no_fixtures") {
+// For handling empty state for non-configured sports
+function getEmptyState(sport, reason = "no_fixtures") {
   const illustrations = {
     football: "./assets/images/football_empty_state.svg",
     cricket: "./assets/images/cricket_empty_state.svg",
