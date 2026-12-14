@@ -1,3 +1,4 @@
+//basketball specific styling for score grids
 function applyScoreStyling(elHome, homeVal, elAway, awayVal) {
   // Removing the pre-existing styles
   [elHome, elAway].forEach((el) => {

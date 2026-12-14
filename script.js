@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const statusButtons = document.querySelectorAll(".container-buttons");
   const footer = document.querySelector("footer");
   let activeFilter = null; // (Live, Upcoming, Finished)
-  let activeSport = "cricket"; // Selected sport
+  let activeSport = "cricket"; // currently selected sport
 
   // Motorsport specific configurations
   const motorsportContainerButtons = document.querySelectorAll(
@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     "#motorsport-card-container",
   );
 
-  // Basketball specific configurations
+  // Basketball specific UI styling for score grids
   function applyScoreStyling(elHome, homeVal, elAway, awayVal) {
     // Resetting the pre-existing
     [elHome, elAway].forEach((el) => {
