@@ -22,13 +22,13 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     });
 
-    //For sport not configured yet
+    // for non-configured sport sections
     if (!config) {
       return;
     }
 
+    // fetching sport specific data from API endpoints
     let url = `${config.apiEndpoint}`;
-
     try {
       const response = await fetch(url);
       if (!response.ok)
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     setStaticUI(activeSport);
   }
 
-  // --- Initial fetch of selected sport ---
+  // Initial fetch call of currently selected sport
   await fetchFixtures(activeSport);
   preloader.classList.add("hidden");
 });
