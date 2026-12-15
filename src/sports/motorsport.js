@@ -1,3 +1,9 @@
+import {
+  motorsportCountryLogos,
+  constructorLogos,
+  driverImages,
+} from "./data/sportAssets.js";
+
 // Motorsport specific configurations
 const motorsportContainerButtons = document.querySelectorAll(
   ".motorsport-header-button",
