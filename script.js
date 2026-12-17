@@ -261,10 +261,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       section.classList.add("hidden");
     });
 
-    //Hiding any pre-selected status for initial fetch
+    //Removing any pre-selected status for initial fetch
     activeFilter = null;
 
-    // Displaying the selected sport section
+    //Displaying the selected sport section
     const sectionToShow = isTeamSport(sport)
       ? document.querySelector(".team-sport-container")
       : document.querySelector(".motorsport-container");
