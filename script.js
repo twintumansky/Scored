@@ -261,6 +261,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       section.classList.add("hidden");
     });
 
+    //Hiding any pre-selected status for initial fetch
+    activeFilter = null;
+
     // Displaying the selected sport section
     const sectionToShow = isTeamSport(sport)
       ? document.querySelector(".team-sport-container")
@@ -1121,7 +1124,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         button.classList.add("active");
       }
 
-      // Refiltering/Ddisplay fixtures using the currently stored sortedFixtures and activeSport
+      // Refiltering and displaying fixtures using the currently stored sortedFixtures and activeSport
       if (window.sortedFixtures) {
         // initial fetch for managing storage
         const filteredByStatus = fixturesByStatus(
