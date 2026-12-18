@@ -263,6 +263,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     //Removing any pre-selected status for initial fetch
     activeFilter = null;
+    statusButtons.forEach((btn) => btn.classList.remove("active"));
 
     //Displaying the selected sport section
     const sectionToShow = isTeamSport(sport)
