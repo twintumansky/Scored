@@ -187,7 +187,6 @@ app.get("/api/matches/cricket", async (req, res) => {
 app.get("/api/races/motorsport", async (req, res) => {
   try {
     const { from } = getDateRange();
-    // const { dateFrom } = req.query;
     const dateYear = from.split("-")[0];
 
     //Checking the motorsport in-memory cache first
