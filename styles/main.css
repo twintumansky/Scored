@@ -5,14 +5,14 @@
 :root {
     color-scheme: light dark;
 
-    --bg-color: light-dark(#e3dfdf, #121212);
-    --text-color: light-dark(#1a1a1a, #f0f0f0);
-    --accent-color: light-dark(#0055ff, #6699ff);
+    --bg-color: light-dark(#e3dfdf, #353232);
+    /* --text-color: light-dark(#1a1a1a, #f0f0f0);
+    --accent-color: light-dark(#0055ff, #6699ff); */
 }
 
 body {
     background-color: var(--bg-color);
-    color: var(--text-color);
+    /* color: var(--text-color); */
 }
 
 html,
