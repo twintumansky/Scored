@@ -267,14 +267,14 @@ export const teamSportAssets = {
 };
 
 export const cricketTeamPriorities = {
-  India: 25,
-  England: 25,
-  Australia: 25,
-  "West Indies": 20,
-  Pakistan: 25,
-  "South Africa": 25,
-  "New Zealand": 25,
-  "Sri Lanka": 20,
+  India: 50,
+  England: 40,
+  Australia: 40,
+  "West Indies": 30,
+  Pakistan: 30,
+  "South Africa": 35,
+  "New Zealand": 40,
+  "Sri Lanka": 30,
   Afghanistan: 20,
   Bangladesh: 20,
   Ireland: 20,
