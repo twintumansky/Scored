@@ -11,6 +11,7 @@ const FORMAT_ICONS = {
   [FORMAT.T20]: "/assets/icons/cricket-icon-t20.svg",
 };
 
+//dynamic badge elements for fixture status
 const BADGE_RULES = [
   {
     type: "stumps",
