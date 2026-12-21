@@ -704,19 +704,19 @@ nav li {
 .match-status-label {
     font-size: 0.75rem;
     font-weight: 600;
-    line-height: 1.5rem;
+    line-height: 1.35rem;
     text-align: center;
     letter-spacing: 0.02rem;
     text-transform: uppercase;
-    padding-right: 1px;
+    padding-right: 2px;
     flex-shrink: 0;
 }
 
 .cricket-blinking-quote {
-    height: 6px;
+    height: 5px;
     min-width: 0.1rem;
     /* min-width: 2px; */
-    margin-top: 6px;
+    margin-top: 4px;
     align-self: flex-start;
     background-color: #65B9A2;
     animation: blink 1s step-end infinite;
