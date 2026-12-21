@@ -715,7 +715,6 @@ nav li {
 .cricket-blinking-quote {
     height: 5px;
     min-width: 0.1rem;
-    /* min-width: 2px; */
     margin-top: 4px;
     align-self: flex-start;
     background-color: #65B9A2;
