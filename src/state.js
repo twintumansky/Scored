@@ -44,7 +44,7 @@ function getEmptyState(sport, reason = "no_fixtures") {
 `;
 }
 
-//UI instance at initial fetch state
+//UI instance at initial fetch
 function setStaticUI(sport) {
   //Removing all main sport sections first
   document.querySelectorAll(".main-section").forEach((section) => {
