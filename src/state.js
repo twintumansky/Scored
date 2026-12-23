@@ -27,10 +27,13 @@ function getEmptyState(sport, reason = "no_fixtures") {
 
   if (
     reason === "no_fixtures" &&
-    (sport === "football" || sport === "cricket" || sport === "motorsport")
+    (sport === "football" ||
+      sport === "cricket" ||
+      sport === "motorsport" ||
+      sport === "tennis")
   ) {
     messages[sport] =
-      `No ${sport} matches are available at the moment. Please check back later.`;
+      `No scheduled ${sport} matches are available at the moment. Please check back later.`;
   }
 
   const illustrationSrc = illustrations[sport] || illustrations.default;
