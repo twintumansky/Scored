@@ -49,7 +49,7 @@ function getEmptyState(sport, reason = "no_fixtures") {
 
 //UI instance at initial fetch
 function setStaticUI(sport) {
-  //Removing all main sport sections first
+  //Removing pre-applied styles from all sections
   document.querySelectorAll(".main-section").forEach((section) => {
     section.classList.remove("active");
     section.classList.add("hidden");
@@ -58,7 +58,7 @@ function setStaticUI(sport) {
   //Hiding any pre-selected status for initial fetch
   activeFilter = null;
 
-  //Displaying the selected sport section
+  //Displaying fixtures of selected sport
   const sectionToShow = isTeamSport(sport)
     ? document.querySelector(".team-sport-container")
     : document.querySelector(".motorsport-container");
