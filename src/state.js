@@ -47,18 +47,18 @@ function getEmptyState(sport, reason = "no_fixtures") {
 `;
 }
 
-//UI instance at initial fetch
+// UI instance at initial fetch
 function setStaticUI(sport) {
-  //Removing pre-applied styles from all sections
+  // Removing pre-applied styles from all sections
   document.querySelectorAll(".main-section").forEach((section) => {
     section.classList.remove("active");
     section.classList.add("hidden");
   });
 
-  //Hiding any pre-selected status for initial fetch
+  // Hiding any pre-selected status for initial fetch
   activeFilter = null;
 
-  //Displaying fixtures of selected sport
+  // Displaying fixtures of selected sport
   const sectionToShow = isTeamSport(sport)
     ? document.querySelector(".team-sport-container")
     : document.querySelector(".motorsport-container");
@@ -68,7 +68,7 @@ function setStaticUI(sport) {
     sectionToShow.classList.remove("hidden");
   }
 
-  // Toggling sport-specific header images
+  // Rendering sport-specific header assets
   document.querySelectorAll(".sport-header-container").forEach((headerEl) => {
     const headerSport = headerEl.id.replace("-header-container", "");
     headerEl.style.display =
@@ -85,7 +85,7 @@ function setStaticUI(sport) {
   statusButtonsContainer.style.display = showStatusButtons ? "grid" : "none";
 }
 
-// fixtures by status(Live/Finished/Upcoming)
+// Fixtures by status(Live/Finished/Upcoming)
 statusButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const status = button.textContent.trim().toUpperCase();
