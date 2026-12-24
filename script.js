@@ -275,7 +275,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       sectionToShow.classList.remove("hidden");
     }
 
-    // Dynamic sport-specific header asset
+    // Rendering dynamic sport-specific header asset
     document.querySelectorAll(".sport-header-container").forEach((headerEl) => {
       const headerSport = headerEl.id.replace("-header-container", "");
       headerEl.style.display =
@@ -965,12 +965,12 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     });
 
-    //For  non-configured sports
+    //For non-configured sports
     if (!config) {
       return;
     }
 
-    // Updating active class for sport nav buttons
+    // Updating active class of nav-buttons for selected sport
     sportNavButtons.forEach((btn) => {
       btn.classList.toggle("active", btn.id === `${activeSport}-card`);
     });
@@ -1100,7 +1100,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   });
 
-  // (Live/Finished/Upcoming) Filtering logic
+  // (Live/Finished/Upcoming) Filtering logic for sport fixtures
   statusButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const status = button.textContent.trim().toUpperCase();
