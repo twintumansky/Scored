@@ -146,7 +146,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     "#motorsport-card-container",
   );
 
-  // Basketball specific UI styling for score grids
+  // Basketball specific layput for match cards
   function applyScoreStyling(elHome, homeVal, elAway, awayVal) {
     // Resetting the pre-existing
     [elHome, elAway].forEach((el) => {
@@ -255,17 +255,17 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // UI at initial fetch
   function setStaticUI(sport) {
-    // Hiding any sport section
+    // Removing pre-applied styles from all sections
     document.querySelectorAll(".main-section").forEach((section) => {
       section.classList.remove("active");
       section.classList.add("hidden");
     });
 
-    //Removing any pre-selected status for initial fetch
+    // Removing any pre-selected status for initial fetch
     activeFilter = null;
     statusButtons.forEach((btn) => btn.classList.remove("active"));
 
-    //Displaying the selected sport section
+    // Displaying the selected sport section
     const sectionToShow = isTeamSport(sport)
       ? document.querySelector(".team-sport-container")
       : document.querySelector(".motorsport-container");
