@@ -9,7 +9,7 @@ import {
 document.addEventListener("DOMContentLoaded", async () => {
   const preloader = document.getElementById("preloader");
   const sportNavButtons = document.querySelectorAll(".nav-cards");
-  const liveScoresDiv = document.querySelector("#fixtures-container");
+  const fixturesContainer = document.querySelector("#fixtures-container");
   const statusButtons = document.querySelectorAll(".container-buttons");
   const footer = document.querySelector("footer");
   let activeFilter = null; // (Live, Upcoming, Finished)
@@ -216,7 +216,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function displaySport(fixtures, sportToDisplay) {
     const container = isTeamSport(sportToDisplay)
-      ? liveScoresDiv
+      ? fixturesContainer
       : motorsportCardContainer;
 
     contentTransition(container, () => {
@@ -952,7 +952,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     activeSport = sport;
     const config = sportConfig[activeSport];
     const container = isTeamSport(sport)
-      ? liveScoresDiv
+      ? fixturesContainer
       : motorsportCardContainer;
 
     await contentTransition(container, () => {
