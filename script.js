@@ -146,7 +146,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     "#motorsport-card-container",
   );
 
-  // Basketball specific layput for match cards
+  // Basketball specific layout for match cards
   function applyScoreStyling(elHome, homeVal, elAway, awayVal) {
     // Resetting the pre-existing
     [elHome, elAway].forEach((el) => {
@@ -171,7 +171,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   }
 
-  // For handling empty state for non-configured sports
+  // Displaying empty state for non-configured sports
   function getEmptyState(sport, reason = "no_fixtures") {
     const illustrations = {
       football: "./assets/images/football_empty_state.svg",
