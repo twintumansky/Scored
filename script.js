@@ -282,7 +282,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         headerSport === sport && isTeamSport(sport) ? "block" : "none";
     });
 
-    // Toggling status buttons for sports with fixtures
+    // Displaying status buttons container for valid sports
     const statusButtonsContainer = document.querySelector(
       "#container-status-buttons",
     );
