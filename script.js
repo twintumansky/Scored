@@ -275,7 +275,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       sectionToShow.classList.remove("hidden");
     }
 
-    // Rendering dynamic sport-specific header asset
+    // Rendering dynamic sport-specific headers
     document.querySelectorAll(".sport-header-container").forEach((headerEl) => {
       const headerSport = headerEl.id.replace("-header-container", "");
       headerEl.style.display =
